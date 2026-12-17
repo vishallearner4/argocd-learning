@@ -1,0 +1,38 @@
+
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: argocd-learning
+  region: us-east-1
+
+vpc:
+  nat:
+    gateway: Disable
+
+  clusterEndpoints:
+    publicAccess: true
+    privateAccess: true
+
+managedNodeGroups:
+  - name: argocd-workers
+    instanceType: t3.medium
+
+    desiredCapacity: 1
+    minSize: 0
+    maxSize: 1
+
+    volumeSize: 20
+    volumeType: gp3
+
+    privateNetworking: false
+
+    ssh:
+      allow: false
+
+    labels:
+      role: worker
+
+    tags:
+      Environment: Learning
+      Project: ArgoCD
